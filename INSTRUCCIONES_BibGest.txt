@@ -1,0 +1,82 @@
+
+============================================================
+PROYECTO: BibGest
+INSTRUCCIONES DE RESTAURACION DE BASE DE DATOS
+============================================================
+
+1. MOTOR DE BASE DE DATOS
+
+Motor: PostgreSQL
+Version utilizada: PostgreSQL 15.19
+Formato del respaldo: SQL plano (.sql)
+
+La base de datos fue desarrollada y probada utilizando
+PostgreSQL 15.19 mediante Docker.
+
+2. ARCHIVOS ENTREGADOS
+
+- BibGest.sql
+  Contiene la estructura completa de la base de datos,
+  tablas, secuencias, claves primarias, claves foraneas,
+  restricciones de integridad, indices y datos de prueba.
+
+- Consultas_Pruebas_BibGest.sql
+  Contiene consultas SQL para verificar las relaciones,
+  los prestamos, la disponibilidad de libros y las
+  restricciones de integridad.
+
+- INSTRUCCIONES_BibGest.txt
+  Documento con los pasos para restaurar la base de datos.
+
+3. CONFIGURACION DE LA BASE DE DATOS
+
+Nombre sugerido: bibgest_db
+Motor: PostgreSQL 15.19
+Puerto predeterminado: 5432
+
+No se requieren extensiones adicionales ni configuraciones
+especiales para restaurar el archivo.
+
+4. PROCEDIMIENTO DE RESTAURACION
+
+Paso 1. Instalar PostgreSQL 15 o una version compatible
+y disponer de un usuario con permisos para crear bases
+de datos y tablas.
+
+Paso 2. Crear una base de datos vacia llamada bibgest_db.
+
+Ejemplo utilizando psql:
+
+createdb -U postgres bibgest_db
+
+Paso 3. Ubicar el archivo BibGest.sql y ejecutar:
+
+psql -U postgres -d bibgest_db -v ON_ERROR_STOP=1 -f "RUTA\BibGest.sql"
+
+Reemplazar RUTA por la ubicacion real del archivo.
+
+5. VERIFICACION DE LOS DATOS
+
+Despues de restaurar, se puede ejecutar:
+
+SELECT
+    (SELECT COUNT(*) FROM libros) AS total_libros,
+    (SELECT COUNT(*) FROM lectores) AS total_lectores,
+    (SELECT COUNT(*) FROM prestamos) AS total_prestamos;
+
+La restauracion de prueba debe contener:
+
+Libros: 11
+Lectores: 3
+Prestamos: 4
+
+6. CONSULTAS Y PRUEBAS
+
+Una vez restaurada la base de datos, ejecutar el archivo:
+
+Consultas_Pruebas_BibGest.sql
+
+Este archivo contiene consultas y pruebas para verificar
+las relaciones, restricciones de integridad y funcionamiento
+de la base de datos.
+
