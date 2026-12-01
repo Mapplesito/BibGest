@@ -1,6 +1,5 @@
---
+
 -- PostgreSQL database dump
---
 
 \restrict lYviCVyms14TapyEIX9NcNxbm5eGyID52NhrfHEsHKTgleZXfZiIwvGaK0qU86y
 
@@ -22,9 +21,7 @@ SET default_tablespace = '';
 
 SET default_table_access_method = heap;
 
---
 -- Name: lectores; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.lectores (
     id integer NOT NULL,
@@ -33,10 +30,7 @@ CREATE TABLE public.lectores (
     correo character varying(120) NOT NULL
 );
 
-
---
 -- Name: lectores_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
 CREATE SEQUENCE public.lectores_id_seq
     AS integer
@@ -46,17 +40,11 @@ CREATE SEQUENCE public.lectores_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
---
 -- Name: lectores_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
 ALTER SEQUENCE public.lectores_id_seq OWNED BY public.lectores.id;
 
-
---
 -- Name: libros; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.libros (
     id integer NOT NULL,
@@ -65,10 +53,7 @@ CREATE TABLE public.libros (
     estado character varying(20) DEFAULT 'Disponible'::character varying NOT NULL
 );
 
-
---
 -- Name: libros_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
 CREATE SEQUENCE public.libros_id_seq
     AS integer
@@ -78,17 +63,11 @@ CREATE SEQUENCE public.libros_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
---
 -- Name: libros_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
 ALTER SEQUENCE public.libros_id_seq OWNED BY public.libros.id;
 
-
---
 -- Name: prestamos; Type: TABLE; Schema: public; Owner: -
---
 
 CREATE TABLE public.prestamos (
     id integer NOT NULL,
@@ -103,10 +82,7 @@ CREATE TABLE public.prestamos (
     CONSTRAINT prestamos_estado_check CHECK (((estado)::text = ANY ((ARRAY['Activo'::character varying, 'Devuelto'::character varying])::text[])))
 );
 
-
---
 -- Name: prestamos_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
 
 CREATE SEQUENCE public.prestamos_id_seq
     AS integer
@@ -116,38 +92,23 @@ CREATE SEQUENCE public.prestamos_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
---
 -- Name: prestamos_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
 
 ALTER SEQUENCE public.prestamos_id_seq OWNED BY public.prestamos.id;
 
-
---
 -- Name: lectores id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.lectores ALTER COLUMN id SET DEFAULT nextval('public.lectores_id_seq'::regclass);
 
-
---
 -- Name: libros id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.libros ALTER COLUMN id SET DEFAULT nextval('public.libros_id_seq'::regclass);
 
-
---
 -- Name: prestamos id; Type: DEFAULT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.prestamos ALTER COLUMN id SET DEFAULT nextval('public.prestamos_id_seq'::regclass);
 
-
---
 -- Data for Name: lectores; Type: TABLE DATA; Schema: public; Owner: -
---
 
 COPY public.lectores (id, nombre, documento, correo) FROM stdin;
 1	jhon	1234567890	lector1@gmail.com
@@ -155,10 +116,7 @@ COPY public.lectores (id, nombre, documento, correo) FROM stdin;
 4	Jorge Alberto	65421387952	lector3@gmail.com
 \.
 
-
---
 -- Data for Name: libros; Type: TABLE DATA; Schema: public; Owner: -
---
 
 COPY public.libros (id, titulo, autor, estado) FROM stdin;
 3	aurora	desconocido	Disponible
@@ -174,10 +132,7 @@ COPY public.libros (id, titulo, autor, estado) FROM stdin;
 12	Crimen y castigo	Fiódor Dostoievski	Disponible
 \.
 
-
---
 -- Data for Name: prestamos; Type: TABLE DATA; Schema: public; Owner: -
---
 
 COPY public.prestamos (id, libro_id, lector_id, fecha_prestamo, fecha_limite, fecha_devolucion_real, estado) FROM stdin;
 1	1	1	2026-11-09	2026-11-20	2026-11-09	Devuelto
@@ -186,93 +141,58 @@ COPY public.prestamos (id, libro_id, lector_id, fecha_prestamo, fecha_limite, fe
 4	4	3	2026-11-09	2026-11-12	\N	Activo
 \.
 
-
---
 -- Name: lectores_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.lectores_id_seq', 4, true);
 
-
---
 -- Name: libros_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.libros_id_seq', 12, true);
 
-
---
 -- Name: prestamos_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
 
 SELECT pg_catalog.setval('public.prestamos_id_seq', 4, true);
 
-
---
 -- Name: lectores lectores_documento_key; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.lectores
     ADD CONSTRAINT lectores_documento_key UNIQUE (documento);
 
-
---
 -- Name: lectores lectores_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.lectores
     ADD CONSTRAINT lectores_pkey PRIMARY KEY (id);
 
-
---
 -- Name: libros libros_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.libros
     ADD CONSTRAINT libros_pkey PRIMARY KEY (id);
 
-
---
 -- Name: prestamos prestamos_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.prestamos
     ADD CONSTRAINT prestamos_pkey PRIMARY KEY (id);
 
-
---
 -- Name: prestamos_un_lector_activo; Type: INDEX; Schema: public; Owner: -
---
 
 CREATE UNIQUE INDEX prestamos_un_lector_activo ON public.prestamos USING btree (lector_id) WHERE ((estado)::text = 'Activo'::text);
 
-
---
 -- Name: prestamos_un_libro_activo; Type: INDEX; Schema: public; Owner: -
---
 
 CREATE UNIQUE INDEX prestamos_un_libro_activo ON public.prestamos USING btree (libro_id) WHERE ((estado)::text = 'Activo'::text);
 
-
---
 -- Name: prestamos prestamos_lector_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.prestamos
     ADD CONSTRAINT prestamos_lector_id_fkey FOREIGN KEY (lector_id) REFERENCES public.lectores(id) ON DELETE RESTRICT;
 
-
---
 -- Name: prestamos prestamos_libro_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
 
 ALTER TABLE ONLY public.prestamos
     ADD CONSTRAINT prestamos_libro_id_fkey FOREIGN KEY (libro_id) REFERENCES public.libros(id) ON DELETE RESTRICT;
 
-
---
 -- PostgreSQL database dump complete
---
+
 
 \unrestrict lYviCVyms14TapyEIX9NcNxbm5eGyID52NhrfHEsHKTgleZXfZiIwvGaK0qU86y
 
